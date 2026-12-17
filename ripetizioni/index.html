@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ripetizioni Matematica e Fisica — Luca Tramacere | Ingegnere Matematico</title>
+  <meta name="description" content="Ripetizioni di Matematica e Fisica per scuole superiori (biennio e triennio). Ingegnere Matematico, Laurea Magistrale al Politecnico di Milano. 20 €/ora online, 25 €/ora in presenza zona Vimercate / Merate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Code+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #F2F3F5;
+      --white: #FFFFFF;
+      --black: #111316;
+      --red: #E63928;
+      --red-dark: #C82B1C;
+      --slate: #444850;
+      --muted-light: #C8CDD6;
+      --border-light: #D8DCE2;
+      --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-outer);
+      color: var(--black);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+    }
+
+    .sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--white);
+      border-left: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+    }
+
+    /* 1. White Poster Header */
+    .header {
+      padding: 24px 24px 12px;
+      background: var(--white);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--slate);
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border-light);
+    }
+
+    .headline {
+      margin: 18px 0 0;
+      font-size: clamp(44px, 11vw, 76px);
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+      color: var(--red);
+    }
+
+    .subheadline {
+      margin: 6px 0 0;
+      font-size: clamp(27px, 6.7vw, 48px);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .accent-bar {
+      width: 64px;
+      height: 5px;
+      background: var(--red);
+      margin: 18px 0 14px;
+    }
+
+    .cred-title {
+      margin: 0;
+      font-size: clamp(20px, 4.5vw, 28px);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: var(--black);
+    }
+
+    .cred-sub {
+      margin: 3px 0 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--red);
+    }
+
+    .cred-desc {
+      margin: 6px 0 0;
+      font-size: 15.5px;
+      color: var(--slate);
+    }
+
+    /* 2. Seamless Inclined-Plane SVG Divider */
+    .slope-wrap {
+      display: block;
+      width: 100%;
+      background: var(--white);
+      line-height: 0;
+      margin-top: -4px;
+    }
+
+    .slope-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* 3. Matte Black Pricing & Info Band */
+    .wedge-band {
+      background: var(--black);
+      color: var(--white);
+      padding: 8px 24px 28px;
+    }
+
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .rate-item {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rate-num {
+      font-size: clamp(34px, 8vw, 48px);
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rate-num--online {
+      color: var(--red);
+    }
+
+    .rate-num--presenza {
+      color: var(--white);
+    }
+
+    .rate-label {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .rate-label--online {
+      color: var(--white);
+    }
+
+    .rate-label--presenza {
+      color: var(--muted-light);
+    }
+
+    .wedge-meta {
+      margin: 16px 0 0;
+      font-size: 15.5px;
+      color: var(--muted-light);
+    }
+
+    .wedge-meta strong {
+      color: var(--white);
+    }
+
+    /* 4. Crisp White Request Form */
+    .form-section {
+      padding: 28px 24px 32px;
+      background: var(--white);
+    }
+
+    .form-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      color: var(--black);
+    }
+
+    .form-intro {
+      margin: 6px 0 22px;
+      font-size: 15.5px;
+      color: var(--slate);
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 7px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .field-label span {
+      color: var(--slate);
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      border: 2px solid var(--black);
+      border-radius: 0;
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--red);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #78808C;
+    }
+
+    /* Sharp Segmented Radio Controls */
+    .choice-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice-grid--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .choice-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .choice-option {
+      position: relative;
+    }
+
+    .choice-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .choice-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 48px;
+      padding: 10px 10px;
+      border: 2px solid var(--black);
+      background: var(--white);
+      color: var(--black);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .choice-option input:checked + label {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .choice-option input:focus-visible + label {
+      outline: 2px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 6px;
+      padding: 14px 20px;
+      border: 2px solid var(--red);
+      border-radius: 0;
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--red-dark);
+      border-color: var(--red-dark);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    .status-box {
+      display: none;
+      padding: 20px;
+      border: 2px solid var(--black);
+      background: var(--white);
+    }
+
+    .status-box.is-visible {
+      display: block;
+    }
+
+    .status-box--success {
+      border-left: 8px solid var(--black);
+    }
+
+    .status-box--error {
+      margin-top: 14px;
+      border-color: var(--red);
+      border-left: 8px solid var(--red);
+    }
+
+    .status-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--black);
+    }
+
+    .status-text {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--slate);
+    }
+
+    .secondary-btn {
+      margin-top: 14px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 2px solid var(--black);
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .mailto-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--red);
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* 5. Minimal Footer */
+    .footer {
+      padding: 18px 24px 24px;
+      border-top: 2px solid var(--black);
+      background: #FAFAFB;
+      font-size: 13.5px;
+      color: var(--slate);
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    .footer p + p {
+      margin-top: 5px;
+    }
+
+    .footer a {
+      color: var(--black);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .header {
+        padding: 18px 18px 8px;
+      }
+
+      .wedge-band {
+        padding: 6px 18px 24px;
+      }
+
+      .form-section {
+        padding: 24px 18px 28px;
+      }
+
+      .footer {
+        padding: 16px 18px 22px;
+      }
+
+      .rates-grid,
+      .field-row-2,
+      .choice-grid--3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <!-- 1. White Poster Header -->
+    <header class="header">
+      <div class="meta-row">
+        <span>SCUOLE SUPERIORI · BIENNIO E TRIENNIO</span>
+        <span>A.S. 2026/27</span>
+      </div>
+      <h1 class="headline">RIPETIZIONI</h1>
+      <p class="subheadline">MATEMATICA E FISICA</p>
+      <div class="accent-bar" aria-hidden="true"></div>
+      <p class="cred-title">INGEGNERE MATEMATICO</p>
+      <p class="cred-sub">Laurea Magistrale · Politecnico di Milano</p>
+      <p class="cred-desc">Recupero debiti, preparazione verifiche e metodo di studio passo passo</p>
+    </header>
+
+    <!-- 2. Seamless Inclined-Plane SVG Divider (exact physics trigonometry) -->
+    <div class="slope-wrap" aria-hidden="true">
+      <svg class="slope-svg" viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg">
+        <!-- Black inclined wedge from (0, 195) to (720, 65) -->
+        <polygon points="0,195 720,65 720,225 0,225" fill="#111316"/>
+
+        <!-- Angle theta arc at left base (x=36, y=188.5) -->
+        <line x1="36" y1="188.5" x2="128" y2="188.5" stroke="#FFFFFF" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.65"/>
+        <path d="M 96,188.5 A 60,60 0 0 0 95.0,177.8" fill="none" stroke="#E63928" stroke-width="2.2"/>
+        <text x="106" y="183" font-family="Georgia, serif" font-size="15" font-style="italic" font-weight="700" fill="#E63928">θ</text>
+
+        <!-- Mass block resting flush on slope (dx=720, dy=-130, angle=-10.23 deg) -->
+        <!-- ux = 0.9841, uy = -0.1777, nx = -0.1777, ny = -0.9841 -->
+        <!-- Base center at x=540, y=97.5 -->
+        <polygon points="504.6,103.9 575.4,91.1 566.5,41.9 495.7,54.7" fill="#FFFFFF" stroke="#111316" stroke-width="2.6"/>
+        <!-- Center of mass (535.5, 72.9) -->
+        <circle cx="535.5" cy="72.9" r="3.8" fill="#111316"/>
+
+        <!-- Dashed perpendicular component P_perp and triangle closing line -->
+        <line x1="551.8" y1="163.4" x2="535.5" y2="164.9" stroke="#E63928" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.85"/>
+        <line x1="535.5" y1="72.9" x2="550.2" y2="154.6" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <polygon points="551.8,163.4 554.7,153.0 545.7,154.6" fill="#FFFFFF"/>
+
+        <!-- Weight P = mg (vertical down, len=92) -->
+        <line x1="535.5" y1="72.9" x2="535.5" y2="156.0" stroke="#E63928" stroke-width="2.8"/>
+        <polygon points="535.5,164.9 540.0,155.0 531.0,155.0" fill="#E63928"/>
+
+        <!-- Normal N (outward perpendicular, len=62) -->
+        <line x1="535.5" y1="72.9" x2="526.1" y2="20.7" stroke="#E63928" stroke-width="2.8"/>
+        <polygon points="524.5,11.9 521.8,22.4 530.7,20.8" fill="#E63928"/>
+
+        <!-- Friction F (up-right along slope) -->
+        <line x1="535.5" y1="72.9" x2="594.0" y2="62.3" stroke="#111316" stroke-width="2.4"/>
+        <polygon points="602.8,60.7 592.3,58.0 593.9,66.9" fill="#111316"/>
+
+        <!-- Clean physics labels -->
+        <text x="513" y="62" text-anchor="middle" transform="rotate(-10.2 513 62)" font-family="Source Code Pro, monospace" font-size="13.5" font-weight="700" fill="#111316">m</text>
+        <text x="512" y="24" text-anchor="end" font-family="Source Code Pro, monospace" font-size="14" font-weight="700" fill="#E63928">N</text>
+        <text x="610" y="65" font-family="Source Code Pro, monospace" font-size="14" font-weight="700" fill="#111316">F</text>
+        <text x="537" y="184" text-anchor="middle" font-family="Source Code Pro, monospace" font-size="13.5" font-weight="700" fill="#E63928">P = mg</text>
+      </svg>
+    </div>
+
+    <!-- 3. Matte Black Pricing & Logistics Strip -->
+    <section class="wedge-band" aria-label="Tariffe e modalità">
+      <div class="rates-grid">
+        <div class="rate-item">
+          <span class="rate-num rate-num--online">20 €</span>
+          <span class="rate-label rate-label--online">/ORA ONLINE</span>
+        </div>
+        <div class="rate-item">
+          <span class="rate-num rate-num--presenza">25 €</span>
+          <span class="rate-label rate-label--presenza">/ORA IN PRESENZA</span>
+        </div>
+      </div>
+      <p class="wedge-meta">
+        <strong>Zona Vimercate / Merate</strong> · lezioni in presenza o online · Risposta in giornata
+      </p>
+    </section>
+
+    <!-- 4. Request Form -->
+    <section class="form-section" aria-labelledby="form-heading">
+      <h2 class="form-title" id="form-heading">Richiedi disponibilità</h2>
+      <p class="form-intro">Lascia qui i dettagli in 30 secondi: ti ricontatto io su WhatsApp o via email.</p>
+
+      <form id="tutoring-form">
+        <!-- Anti-spam honeypot -->
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="field-group">
+          <span class="field-label">Chi scrive</span>
+          <div class="choice-grid choice-grid--2">
+            <div class="choice-option">
+              <input type="radio" id="role-genitore" name="chi_scrive" value="Genitore" checked>
+              <label for="role-genitore">Genitore</label>
+            </div>
+            <div class="choice-option">
+              <input type="radio" id="role-studente" name="chi_scrive" value="Studente">
+              <label for="role-studente">Studente</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label" for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" required placeholder="es. Marco / Giulia" autocomplete="name">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="classe">Classe e indirizzo</label>
+            <input type="text" id="classe" name="classe" required placeholder="es. 3ª Liceo Scientifico, 2ª ITIS...">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Materia</span>
+          <div class="choice-grid choice-grid--3">
+            <div class="choice-option">
+              <input type="radio" id="mat-mat" name="materia" value="Matematica" checked>
+              <label for="mat-mat">Matematica</label>
+            </div>
+            <div class="choice-option">
+              <input type="radio" id="mat-fis" name="materia" value="Fisica">
+              <label for="mat-fis">Fisica</label>
+            </div>
+            <div class="choice-option">
+              <input type="radio" id="mat-ent" name="materia" value="Entrambe">
+              <label for="mat-ent">Entrambe</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Modalità preferita</span>
+          <div class="choice-grid choice-grid--3">
+            <div class="choice-option">
+              <input type="radio" id="mod-online" name="modalita" value="Online (20 €/h)" checked>
+              <label for="mod-online">Online · 20 €/h</label>
+            </div>
+            <div class="choice-option">
+              <input type="radio" id="mod-presenza" name="modalita" value="In presenza (25 €/h)">
+              <label for="mod-presenza">In presenza · 25 €/h</label>
+            </div>
+            <div class="choice-option">
+              <input type="radio" id="mod-indiff" name="modalita" value="Indifferente">
+              <label for="mod-indiff">Indifferente</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="recapito">Dove ti ricontatto?</label>
+          <input type="text" id="recapito" name="recapito" required placeholder="Numero WhatsApp oppure email">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="note">Argomento o giorni preferiti <span>(facoltativo)</span></label>
+          <textarea id="note" name="note" rows="2" placeholder="es. recupero debito, verifica prossima settimana, pomeriggi dopo le 17..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">Invia richiesta</button>
+
+        <div class="status-box status-box--error" id="error-box" role="alert">
+          <p class="status-title">Invio automatico non riuscito</p>
+          <p class="status-text">Puoi inviare gli stessi dati direttamente via email con un clic:</p>
+          <a class="mailto-link" id="mailto-fallback" href="mailto:luca.tramacere@gmail.com">Scrivi a luca.tramacere@gmail.com</a>
+        </div>
+      </form>
+
+      <div class="status-box status-box--success" id="success-box" role="status">
+        <p class="status-title">Richiesta inviata!</p>
+        <p class="status-text">Grazie. Ti ricontatto in giornata al recapito che hai indicato.</p>
+        <button type="button" class="secondary-btn" id="reset-btn">Invia un'altra richiesta</button>
+      </div>
+    </section>
+
+    <!-- 5. Minimal Footer -->
+    <footer class="footer">
+      <p>Luca Tramacere · Ingegnere Matematico (Politecnico di Milano) · Zona Vimercate / Merate</p>
+      <p>Preferisci scrivere direttamente? <a href="mailto:luca.tramacere@gmail.com?subject=Richiesta%20ripetizioni%20Matematica%20e%20Fisica">luca.tramacere@gmail.com</a></p>
+    </footer>
+  </main>
+
+  <script>
+    // Replace with your anonymous FormSubmit hash token after first-submit email confirmation,
+    // or swap for a Cloudflare Worker -> Telegram Bot webhook when ready.
+    const FORM_ENDPOINT = "https://formsubmit.co/ajax/luca.tramacere@gmail.com";
+
+    const form = document.getElementById("tutoring-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const successBox = document.getElementById("success-box");
+    const errorBox = document.getElementById("error-box");
+    const mailtoFallback = document.getElementById("mailto-fallback");
+    const resetBtn = document.getElementById("reset-btn");
+
+    function buildMailto(payload) {
+      const subject = encodeURIComponent(`Richiesta ripetizioni — ${payload.nome}`);
+      const body = encodeURIComponent(
+        `Chi scrive: ${payload.chi_scrive}\n` +
+        `Nome: ${payload.nome}\n` +
+        `Classe e indirizzo: ${payload.classe}\n` +
+        `Materia: ${payload.materia}\n` +
+        `Modalità: ${payload.modalita}\n` +
+        `Recapito: ${payload.recapito}\n` +
+        `Note: ${payload.note || "-"}`
+      );
+      return `mailto:luca.tramacere@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.classList.remove("is-visible");
+
+      const data = new FormData(form);
+      if (data.get("_honey")) return;
+
+      const payload = {
+        chi_scrive: data.get("chi_scrive"),
+        nome: (data.get("nome") || "").toString().trim(),
+        classe: (data.get("classe") || "").toString().trim(),
+        materia: data.get("materia"),
+        modalita: data.get("modalita"),
+        recapito: (data.get("recapito") || "").toString().trim(),
+        note: (data.get("note") || "").toString().trim() || "Nessuna nota",
+        _subject: `Nuova richiesta ripetizioni — ${(data.get("nome") || "").toString().trim()}`,
+        _template: "table",
+        _captcha: "false"
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Invio in corso...";
+
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json.success === "false" || json.success === false) {
+          throw new Error(json.message || "Invio rifiutato");
+        }
+        form.style.display = "none";
+        successBox.classList.add("is-visible");
+      } catch (err) {
+        mailtoFallback.href = buildMailto(payload);
+        errorBox.classList.add("is-visible");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Invia richiesta";
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      form.reset();
+      successBox.classList.remove("is-visible");
+      form.style.display = "block";
+    });
+  </script>
+</body>
+</html>
