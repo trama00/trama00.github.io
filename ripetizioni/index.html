@@ -264,6 +264,23 @@
       border-color: var(--red);
     }
 
+    input.is-invalid {
+      border-color: var(--red);
+      background: #FFF8F7;
+    }
+
+    .field-error {
+      display: none;
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
     input::placeholder,
     textarea::placeholder {
       color: #78808C;
@@ -541,7 +558,7 @@
 
       <form id="tutoring-form">
         <!-- Anti-spam honeypot -->
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
         <div class="field-group">
           <span class="field-label">Chi scrive</span>
@@ -607,6 +624,7 @@
         <div class="field-group">
           <label class="field-label" for="recapito">Dove ti ricontatto?</label>
           <input type="text" id="recapito" name="recapito" required placeholder="Numero WhatsApp oppure email">
+          <p class="field-error" id="recapito-error" role="alert">Inserisci un numero di telefono valido (es. 333 123 4567) oppure un'email valida.</p>
         </div>
 
         <div class="field-group">
@@ -638,9 +656,8 @@
   </main>
 
   <script>
-    // Replace with your anonymous FormSubmit hash token after first-submit email confirmation,
-    // or swap for a Cloudflare Worker -> Telegram Bot webhook when ready.
-    const FORM_ENDPOINT = "https://formsubmit.co/ajax/luca.tramacere@gmail.com";
+    const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+    const WEB3FORMS_KEY = "3d7217a3-941c-46c4-97e2-dcb06d4553b0";
 
     const form = document.getElementById("tutoring-form");
     const submitBtn = document.getElementById("submit-btn");
@@ -648,6 +665,49 @@
     const errorBox = document.getElementById("error-box");
     const mailtoFallback = document.getElementById("mailto-fallback");
     const resetBtn = document.getElementById("reset-btn");
+    const recapitoInput = document.getElementById("recapito");
+    const recapitoError = document.getElementById("recapito-error");
+
+    function validateRecapito(raw) {
+      const val = (raw || "").toString().trim();
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+        return { ok: true, kind: "email", value: val };
+      }
+      if (!/^[+\d\s().-]+$/.test(val)) {
+        return { ok: false };
+      }
+      const cleaned = val.replace(/[\s().-]/g, "");
+      if (cleaned.indexOf("+", 1) !== -1) {
+        return { ok: false };
+      }
+
+      let digitsCheck = "";
+      if (cleaned.startsWith("+39")) {
+        digitsCheck = cleaned.slice(3);
+        if (!/^(3\d{8,9}|0\d{7,10})$/.test(digitsCheck)) return { ok: false };
+      } else if (cleaned.startsWith("0039")) {
+        digitsCheck = cleaned.slice(4);
+        if (!/^(3\d{8,9}|0\d{7,10})$/.test(digitsCheck)) return { ok: false };
+      } else if (cleaned.startsWith("+")) {
+        digitsCheck = cleaned.slice(1);
+        if (!/^\d{8,15}$/.test(digitsCheck)) return { ok: false };
+      } else if (cleaned.startsWith("00")) {
+        digitsCheck = cleaned.slice(2);
+        if (!/^\d{8,15}$/.test(digitsCheck)) return { ok: false };
+      } else {
+        digitsCheck = cleaned;
+        if (!/^(3\d{8,9}|0\d{7,10})$/.test(digitsCheck)) return { ok: false };
+      }
+
+      if (
+        /^(\d)\1+$/.test(digitsCheck) ||
+        "01234567890".includes(digitsCheck) ||
+        "98765432109".includes(digitsCheck)
+      ) {
+        return { ok: false };
+      }
+      return { ok: true, kind: "phone", value: val };
+    }
 
     function buildMailto(payload) {
       const subject = encodeURIComponent(`Richiesta ripetizioni — ${payload.nome}`);
@@ -663,28 +723,50 @@
       return `mailto:luca.tramacere@gmail.com?subject=${subject}&body=${body}`;
     }
 
+    recapitoInput.addEventListener("input", () => {
+      recapitoInput.classList.remove("is-invalid");
+      recapitoError.classList.remove("is-visible");
+    });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       errorBox.classList.remove("is-visible");
 
       const data = new FormData(form);
-      if (data.get("_honey")) return;
+      if (data.get("botcheck")) return;
+
+      const check = validateRecapito(data.get("recapito"));
+      if (!check.ok) {
+        recapitoInput.classList.add("is-invalid");
+        recapitoError.classList.add("is-visible");
+        recapitoInput.focus();
+        return;
+      }
+
+      const nome = (data.get("nome") || "").toString().trim();
+      const classe = (data.get("classe") || "").toString().trim();
+      const note = (data.get("note") || "").toString().trim() || "Nessuna nota";
 
       const payload = {
+        access_key: WEB3FORMS_KEY,
+        subject: `Nuova richiesta ripetizioni — ${nome}`,
+        from_name: "Ripetizioni · trama00.github.io",
+        botcheck: false,
         chi_scrive: data.get("chi_scrive"),
-        nome: (data.get("nome") || "").toString().trim(),
-        classe: (data.get("classe") || "").toString().trim(),
+        nome,
+        classe,
         materia: data.get("materia"),
         modalita: data.get("modalita"),
-        recapito: (data.get("recapito") || "").toString().trim(),
-        note: (data.get("note") || "").toString().trim() || "Nessuna nota",
-        _subject: `Nuova richiesta ripetizioni — ${(data.get("nome") || "").toString().trim()}`,
-        _template: "table",
-        _captcha: "false"
+        recapito: check.value,
+        note
       };
+      if (check.kind === "email") payload.replyto = check.value;
 
       submitBtn.disabled = true;
       submitBtn.textContent = "Invio in corso...";
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
 
       try {
         const res = await fetch(FORM_ENDPOINT, {
@@ -693,11 +775,12 @@
             "Content-Type": "application/json",
             "Accept": "application/json"
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
-        if (json.success === "false" || json.success === false) {
+        if (json.success !== true) {
           throw new Error(json.message || "Invio rifiutato");
         }
         form.style.display = "none";
@@ -706,6 +789,7 @@
         mailtoFallback.href = buildMailto(payload);
         errorBox.classList.add("is-visible");
       } finally {
+        clearTimeout(timer);
         submitBtn.disabled = false;
         submitBtn.textContent = "Invia richiesta";
       }
@@ -713,6 +797,8 @@
 
     resetBtn.addEventListener("click", () => {
       form.reset();
+      recapitoInput.classList.remove("is-invalid");
+      recapitoError.classList.remove("is-visible");
       successBox.classList.remove("is-visible");
       form.style.display = "block";
     });
